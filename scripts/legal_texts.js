@@ -72,9 +72,19 @@ I18N.en.legalDocs = [
   { h:"Written with AI", p:[
    "Azimuth editions are written with Claude, an artificial intelligence model made by Anthropic. Every morning it searches for the previous day's news, reads the articles, picks the 15 most important stories, scores their impact and writes the texts in English and Romanian, following a fixed set of editorial rules." ]},
   { h:"What that means for you", p:[
-   "The impact scores and the order of stories are editorial judgements made by the AI under those rules, not measurements. Texts are not reviewed by a human editor before publication and may contain mistakes, outdated figures or wrong emphasis. Always check the linked sources for anything important." ]},
+   "The ratings behind each impact score are editorial judgements made by the AI under those rules; the scores and the order of stories then follow from a fixed formula (see How the impact score works). Texts are not reviewed by a human editor before publication and may contain mistakes, outdated figures or wrong emphasis. Always check the linked sources for anything important." ]},
   { h:"Transparency", p:[
    "We label the content as AI-generated in line with the EU AI Act transparency rules. Report errors to {contact}." ]}
+ ]},
+ { id:"score", title:"How the impact score works", sections:[
+  { h:"Score of a story", p:[
+   "Every story is rated on six criteria: reach (local, one country, regional, global), gravity (from symbolic to historic), measured effect on markets (from none to extreme, based on how much indices, commodities or currencies actually moved), novelty (expected, new development, surprise), duration (days, weeks to months, years) and direct effect on Romania.",
+   "The score out of 10 follows from these ratings by a fixed formula. Gravity counts most, then reach and market effect, then duration, novelty and the effect on Romania. A routine market move usually scores 3 to 4; a serious international event 6 to 7; only events with global and lasting consequences go above 8." ]},
+  { h:"Score of the day", p:[
+   "The score of the day is not an average. It starts from the strongest story of the day, and every other story above 4 pushes it further towards 10, the more the stronger it is. A quiet day stays close to its main story; a day with several serious events at once ends higher; only a day with several historic events gets close to 10.",
+   "So the score changes from day to day with what actually happened. Under each story, in the details, you can see how it was rated on each criterion." ]},
+  { h:"Limits", p:[
+   "The ratings on the six criteria are editorial judgements made by the AI under these rules; the formula then applies them the same way every day. Scores before 2 December 2026 were recalculated with this method. Last updated: 2 December 2026." ]}
  ]}
 ];
 
@@ -151,8 +161,18 @@ I18N.ro.legalDocs = [
   { h:"Redactat cu AI", p:[
    "Edițiile Azimuth sunt redactate cu Claude, un model de inteligență artificială creat de Anthropic. În fiecare dimineață, acesta caută știrile zilei precedente, citește articolele, alege cele mai importante 15 știri, le dă o notă de impact și scrie textele în engleză și română, după un set fix de reguli editoriale." ]},
   { h:"Ce înseamnă pentru tine", p:[
-   "Notele de impact și ordinea știrilor sunt aprecieri editoriale făcute de AI după aceste reguli, nu măsurători. Textele nu sunt verificate de un editor uman înainte de publicare și pot conține greșeli, cifre depășite sau accente greșite. Pentru orice lucru important, verifică sursele din linkuri." ]},
+   "Calificativele din spatele fiecărei note de impact sunt aprecieri editoriale făcute de AI după aceste reguli; notele și ordinea știrilor rezultă apoi dintr-o formulă fixă (vezi Cum funcționează nota de impact). Textele nu sunt verificate de un editor uman înainte de publicare și pot conține greșeli, cifre depășite sau accente greșite. Pentru orice lucru important, verifică sursele din linkuri." ]},
   { h:"Transparență", p:[
    "Marcăm conținutul ca generat cu AI, conform regulilor de transparență din Regulamentul UE privind inteligența artificială. Semnalează erorile la {contact}." ]}
+ ]},
+ { id:"score", title:"Cum funcționează nota de impact", sections:[
+  { h:"Nota unei știri", p:[
+   "Fiecare știre primește un calificativ pe șase criterii: amploare (locală, o țară, regională, globală), gravitate (de la simbolică la istorică), efectul măsurat pe piețe (de la niciunul la extrem, după cât s-au mișcat efectiv indicii, materiile prime sau cursurile), noutate (așteptată, evoluție nouă, surpriză), durată (zile, săptămâni sau luni, ani) și efectul direct asupra României.",
+   "Nota din 10 rezultă din aceste calificative printr-o formulă fixă. Gravitatea contează cel mai mult, apoi amploarea și efectul pe piețe, apoi durata, noutatea și efectul asupra României. O mișcare obișnuită de bursă primește de regulă 3 sau 4; un eveniment internațional serios, 6 sau 7; doar evenimentele cu urmări globale și de durată trec de 8." ]},
+  { h:"Nota zilei", p:[
+   "Nota zilei nu este o medie. Pornește de la cea mai importantă știre a zilei, iar fiecare altă știre cu nota peste 4 o împinge mai aproape de 10, cu atât mai mult cu cât e mai importantă. O zi liniștită rămâne aproape de știrea principală; o zi cu mai multe evenimente serioase deodată iese mai sus; doar o zi cu mai multe evenimente istorice se apropie de 10.",
+   "Astfel, nota se schimbă de la o zi la alta după ce s-a întâmplat cu adevărat. La fiecare știre, în detalii, vezi ce calificativ a primit pe fiecare criteriu." ]},
+  { h:"Limite", p:[
+   "Calificativele pe cele șase criterii sunt aprecieri editoriale făcute de AI după aceste reguli; formula le aplică apoi la fel în fiecare zi. Notele de dinainte de 2 decembrie 2026 au fost recalculate cu această metodă. Ultima actualizare: 2 decembrie 2026." ]}
  ]}
 ];

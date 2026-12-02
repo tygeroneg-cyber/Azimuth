@@ -2,7 +2,7 @@
 <html lang="ro">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YUi75NFlNNqGW7NHOBuwt9O92L0gkKsreOQACZcnsP0=' 'sha256-QcKidU0kxSVjWbX4tIAlcvkaqJcnShCmBsHubE45oS4=' 'sha256-rVtUq804QYKAOeUY1oo+1gqSJSX0tbjoX0QjywU/TEw=' https://cdn.onesignal.com https://onesignal.com https://*.onesignal.com; style-src 'self' 'unsafe-inline' https://cdn.onesignal.com https://onesignal.com; img-src 'self' data: https:; font-src 'self' https://cdn.onesignal.com https://onesignal.com; connect-src 'self' https://onesignal.com https://*.onesignal.com; frame-src https://onesignal.com https://*.onesignal.com; worker-src 'self'; manifest-src 'self'; media-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YUi75NFlNNqGW7NHOBuwt9O92L0gkKsreOQACZcnsP0=' 'sha256-zVeioi5mgP7jdtwtIsbSQxgtk+vFoTCzYm3Ettv8mGI=' 'sha256-rVtUq804QYKAOeUY1oo+1gqSJSX0tbjoX0QjywU/TEw=' https://cdn.onesignal.com https://onesignal.com https://*.onesignal.com; style-src 'self' 'unsafe-inline' https://cdn.onesignal.com https://onesignal.com; img-src 'self' data: https:; font-src 'self' https://cdn.onesignal.com https://onesignal.com; connect-src 'self' https://onesignal.com https://*.onesignal.com; frame-src https://onesignal.com https://*.onesignal.com; worker-src 'self'; manifest-src 'self'; media-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <!-- Azimuth © 2026 Sergiu-Pompei Pavel and Dragoș Petrișor Verzia. Includes country-flag-icons © 2020 catamphetamine (MIT License) and the Inter typeface © 2016 The Inter Project Authors (SIL Open Font License 1.1). Licence texts: https://github.com/tygeroneg-cyber/Azimuth/blob/main/THIRD_PARTY_NOTICES.md -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark" id="csMeta">
@@ -125,6 +125,21 @@ header.top{position:sticky; top:0; z-index:20; background:var(--bg); border-bott
 .rank .track{height:6px; border-radius:999px; background:var(--line); overflow:hidden}
 .rank .fill{height:100%; border-radius:999px}
 .scale{display:flex; align-items:center; gap:8px; margin-top:10px; font-size:12px; color:var(--muted)}
+.score-box{margin-top:12px; border:1px solid var(--line); border-radius:12px; background:var(--soft); font-size:14px; line-height:1.45}
+.score-box summary{cursor:pointer; padding:10px 14px; font-weight:600; list-style:none; display:flex; align-items:center; gap:8px}
+.score-box summary::-webkit-details-marker{display:none}
+.score-box summary svg{width:16px; height:16px; flex:none; transition:transform .2s}
+.score-box[open] summary svg{transform:rotate(180deg)}
+.score-in{padding:0 14px 14px}
+.score-in dl{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px 12px; margin:0 0 10px}
+.score-in dt{color:var(--muted); min-width:0; overflow-wrap:anywhere}
+.score-in dd{margin:0; font-weight:600; text-align:right; font-variant-numeric:tabular-nums}
+.score-in p{margin:0 0 8px; color:var(--muted); font-size:13px}
+.sf{display:flex; flex-wrap:wrap; gap:6px; margin:0; padding:0; list-style:none}
+.card .sf, .card .dz ul.sf{display:flex; flex-wrap:wrap; gap:6px; margin:4px 0 0; padding:0; list-style:none}
+.card .sf li{display:block; width:auto; margin:0}
+.sf li{padding:4px 10px; border-radius:999px; background:var(--soft); border:1px solid var(--line); font-size:13px; max-width:100%; overflow-wrap:anywhere}
+.sf li b{font-weight:600}
 .scale i{flex:1; height:6px; border-radius:999px; max-width:160px}
 .card{scroll-margin-top:72px}
 @keyframes flash{0%{box-shadow:0 0 0 0 var(--accent)} 20%{box-shadow:0 0 0 3px var(--accent)} 100%{box-shadow:0 0 0 0 transparent}}
@@ -327,8 +342,8 @@ tr:last-child td{border-bottom:0}
   .col-side .section h2.sh{font-size:22px}
   .day{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); column-gap:32px; padding:28px}
   .day-head{grid-column:1/-1}
-  .rank-head, .rank, .scale, .fallback{grid-column:1}
-  .brief{grid-column:2; grid-row:2 / span 4; align-self:start; margin-top:20px; padding:18px; border-radius:12px; background:var(--soft); border:1px solid var(--line); font-size:15px; line-height:1.5}
+  .rank-head, .rank, .scale, .score-box, .fallback{grid-column:1}
+  .brief{grid-column:2; grid-row:2 / span 5; align-self:start; margin-top:20px; padding:18px; border-radius:12px; background:var(--soft); border:1px solid var(--line); font-size:15px; line-height:1.5}
   .day h1{font-size:40px}
   .card h2{font-size:23px}
   .fx-list{grid-template-columns:1fr 1fr; align-items:start}
@@ -706,6 +721,9 @@ const I18N = {
   loadingArchive:"Loading the archive", oneMoment:"One moment.", archiveFail:"The archive could not be loaded", reload:"Reload the page.",
   loadingEd:"Loading the briefing", notFound:"Briefing not found", readFail:"The briefing could not be read", tryAgain:"Try again.",
   emptyT:"The archive is empty for now", emptyX:"The first briefing appears here after the morning run, around 09:30 Romanian time.",
+  scoreHow:"How is today's score calculated?", scorePeak:"Strongest story", scoreSpread:"Added by the other stories", scoreCounts:(a,b,c)=>"Today: "+(a===1?"1 major story":a+" major stories")+" (7 or more), "+b+" important (5 to 7) and "+(c===1?"1 smaller one":c+" smaller ones")+" (under 5).", scoreNote:"Each story is scored from six criteria. The day starts from the strongest story, and each other story adds to it in proportion to its weight, so the score is not an average.", scoreMore:"How the score works", whyScore:"Why this score",
+  sfLabels:{r:"Reach",g:"Gravity",m:"Market effect",n:"Novelty",d:"Duration",ro:"Romania"},
+  sfLevels:{r:["local","one country","regional","global"],g:["symbolic","minor","notable","serious","severe","historic"],m:["none","small","clear","large","extreme"],n:["expected","new development","surprise"],d:["days","weeks to months","years"],ro:["indirect","direct effect"]},
   morning:"Morning briefing", updated:"updated", dayImpact:"Impact of the day", top5:"Top 5 by impact", outOf10:"score out of 10",
   low:"Low", high:"Major", tapDetails:"Tap for details", openStory:"Open story", impactOf:"impact", of10:"out of 10",
   words:["minor","low","medium","high","major"],
@@ -732,6 +750,9 @@ const I18N = {
   loadingArchive:"Se încarcă arhiva", oneMoment:"Un moment.", archiveFail:"Arhiva nu a putut fi încărcată", reload:"Reîncarcă pagina.",
   loadingEd:"Se încarcă buletinul", notFound:"Buletinul nu a fost găsit", readFail:"Buletinul nu a putut fi citit", tryAgain:"Încearcă din nou.",
   emptyT:"Arhiva e goală deocamdată", emptyX:"Primul buletin apare aici după rularea de dimineață, în jur de 09:30.",
+  scoreHow:"Cum se calculează nota zilei?", scorePeak:"Cea mai importantă știre", scoreSpread:"Adăugat de celelalte știri", scoreCounts:(a,b,c)=>"Azi: "+(a===1?"o știre majoră":a+" știri majore")+" (7 sau peste), "+(b===1?"una importantă":b+" importante")+" (între 5 și 7) și "+(c===1?"una mai mică":c+" mai mici")+" (sub 5).", scoreNote:"Fiecare știre primește o notă din șase criterii. Nota zilei pornește de la cea mai importantă știre, iar fiecare altă știre adaugă în funcție de greutatea ei, deci nu este o medie.", scoreMore:"Cum funcționează nota", whyScore:"De ce această notă",
+  sfLabels:{r:"Amploare",g:"Gravitate",m:"Efect pe piețe",n:"Noutate",d:"Durată",ro:"România"},
+  sfLevels:{r:["locală","o țară","regională","globală"],g:["simbolică","minoră","notabilă","serioasă","gravă","istorică"],m:["niciunul","mic","clar","mare","extrem"],n:["așteptată","evoluție nouă","surpriză"],d:["zile","săptămâni sau luni","ani"],ro:["indirect","efect direct"]},
   morning:"Buletinul de dimineață", updated:"actualizat", dayImpact:"Impactul zilei", top5:"Top 5 după impact", outOf10:"notă din 10",
   low:"Mic", high:"Major", tapDetails:"Atinge pentru detalii", openStory:"Deschide știrea", impactOf:"impact", of10:"din 10",
   words:["mic","redus","mediu","ridicat","major"],
@@ -826,9 +847,19 @@ I18N.en.legalDocs = [
   { h:"Written with AI", p:[
    "Azimuth editions are written with Claude, an artificial intelligence model made by Anthropic. Every morning it searches for the previous day's news, reads the articles, picks the 15 most important stories, scores their impact and writes the texts in English and Romanian, following a fixed set of editorial rules." ]},
   { h:"What that means for you", p:[
-   "The impact scores and the order of stories are editorial judgements made by the AI under those rules, not measurements. Texts are not reviewed by a human editor before publication and may contain mistakes, outdated figures or wrong emphasis. Always check the linked sources for anything important." ]},
+   "The ratings behind each impact score are editorial judgements made by the AI under those rules; the scores and the order of stories then follow from a fixed formula (see How the impact score works). Texts are not reviewed by a human editor before publication and may contain mistakes, outdated figures or wrong emphasis. Always check the linked sources for anything important." ]},
   { h:"Transparency", p:[
    "We label the content as AI-generated in line with the EU AI Act transparency rules. Report errors to {contact}." ]}
+ ]},
+ { id:"score", title:"How the impact score works", sections:[
+  { h:"Score of a story", p:[
+   "Every story is rated on six criteria: reach (local, one country, regional, global), gravity (from symbolic to historic), measured effect on markets (from none to extreme, based on how much indices, commodities or currencies actually moved), novelty (expected, new development, surprise), duration (days, weeks to months, years) and direct effect on Romania.",
+   "The score out of 10 follows from these ratings by a fixed formula. Gravity counts most, then reach and market effect, then duration, novelty and the effect on Romania. A routine market move usually scores 3 to 4; a serious international event 6 to 7; only events with global and lasting consequences go above 8." ]},
+  { h:"Score of the day", p:[
+   "The score of the day is not an average. It starts from the strongest story of the day, and every other story above 4 pushes it further towards 10, the more the stronger it is. A quiet day stays close to its main story; a day with several serious events at once ends higher; only a day with several historic events gets close to 10.",
+   "So the score changes from day to day with what actually happened. Under each story, in the details, you can see how it was rated on each criterion." ]},
+  { h:"Limits", p:[
+   "The ratings on the six criteria are editorial judgements made by the AI under these rules; the formula then applies them the same way every day. Scores before 2 December 2026 were recalculated with this method. Last updated: 2 December 2026." ]}
  ]}
 ];
 
@@ -905,9 +936,19 @@ I18N.ro.legalDocs = [
   { h:"Redactat cu AI", p:[
    "Edițiile Azimuth sunt redactate cu Claude, un model de inteligență artificială creat de Anthropic. În fiecare dimineață, acesta caută știrile zilei precedente, citește articolele, alege cele mai importante 15 știri, le dă o notă de impact și scrie textele în engleză și română, după un set fix de reguli editoriale." ]},
   { h:"Ce înseamnă pentru tine", p:[
-   "Notele de impact și ordinea știrilor sunt aprecieri editoriale făcute de AI după aceste reguli, nu măsurători. Textele nu sunt verificate de un editor uman înainte de publicare și pot conține greșeli, cifre depășite sau accente greșite. Pentru orice lucru important, verifică sursele din linkuri." ]},
+   "Calificativele din spatele fiecărei note de impact sunt aprecieri editoriale făcute de AI după aceste reguli; notele și ordinea știrilor rezultă apoi dintr-o formulă fixă (vezi Cum funcționează nota de impact). Textele nu sunt verificate de un editor uman înainte de publicare și pot conține greșeli, cifre depășite sau accente greșite. Pentru orice lucru important, verifică sursele din linkuri." ]},
   { h:"Transparență", p:[
    "Marcăm conținutul ca generat cu AI, conform regulilor de transparență din Regulamentul UE privind inteligența artificială. Semnalează erorile la {contact}." ]}
+ ]},
+ { id:"score", title:"Cum funcționează nota de impact", sections:[
+  { h:"Nota unei știri", p:[
+   "Fiecare știre primește un calificativ pe șase criterii: amploare (locală, o țară, regională, globală), gravitate (de la simbolică la istorică), efectul măsurat pe piețe (de la niciunul la extrem, după cât s-au mișcat efectiv indicii, materiile prime sau cursurile), noutate (așteptată, evoluție nouă, surpriză), durată (zile, săptămâni sau luni, ani) și efectul direct asupra României.",
+   "Nota din 10 rezultă din aceste calificative printr-o formulă fixă. Gravitatea contează cel mai mult, apoi amploarea și efectul pe piețe, apoi durata, noutatea și efectul asupra României. O mișcare obișnuită de bursă primește de regulă 3 sau 4; un eveniment internațional serios, 6 sau 7; doar evenimentele cu urmări globale și de durată trec de 8." ]},
+  { h:"Nota zilei", p:[
+   "Nota zilei nu este o medie. Pornește de la cea mai importantă știre a zilei, iar fiecare altă știre cu nota peste 4 o împinge mai aproape de 10, cu atât mai mult cu cât e mai importantă. O zi liniștită rămâne aproape de știrea principală; o zi cu mai multe evenimente serioase deodată iese mai sus; doar o zi cu mai multe evenimente istorice se apropie de 10.",
+   "Astfel, nota se schimbă de la o zi la alta după ce s-a întâmplat cu adevărat. La fiecare știre, în detalii, vezi ce calificativ a primit pe fiecare criteriu." ]},
+  { h:"Limite", p:[
+   "Calificativele pe cele șase criterii sunt aprecieri editoriale făcute de AI după aceste reguli; formula le aplică apoi la fel în fiecare zi. Notele de dinainte de 2 decembrie 2026 au fost recalculate cu această metodă. Ultima actualizare: 2 decembrie 2026." ]}
  ]}
 ];
 
@@ -956,6 +997,27 @@ function impactColor(v){
   return "hsl("+hue.toFixed(1)+" "+sat.toFixed(0)+"% "+light.toFixed(0)+"%)";
 }
 const impactWord = v => { const w = t("words"); return v >= 8.5 ? w[4] : v >= 6.5 ? w[3] : v >= 4.5 ? w[2] : v >= 2.5 ? w[1] : w[0]; };
+const SF_KEYS = [["r",3],["g",5],["m",4],["n",2],["d",2],["ro",1]];
+function scoreFactors(sc){
+  const L = t("sfLabels"), V = t("sfLevels");
+  const items = SF_KEYS.filter(([k]) => Number.isInteger(sc[k])).map(([k, mx]) => { const v = Math.max(0, Math.min(mx, sc[k])); return '<li>'+esc(L[k])+': <b>'+esc(V[k][v])+'</b></li>'; });
+  return items.length ? '<ul class="sf">'+items.join("")+'</ul>' : '';
+}
+function scoreBox(ed, stories){
+  if (!stories.length) return '';
+  const sc = stories.map(s => s.impact).sort((a,b) => b - a);
+  const peak = ed.impactCalc && num(ed.impactCalc.peak) || sc[0];
+  const spread = Math.max(0, Math.round((ed.impact - peak) * 10) / 10);
+  const top = stories.slice().sort((a,b) => b.impact - a.impact)[0];
+  const cnt = [sc.filter(v => v >= 7).length, sc.filter(v => v >= 5 && v < 7).length, sc.filter(v => v < 5).length];
+  const chev = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  return '<details class="score-box"><summary>'+chev+esc(t("scoreHow"))+'</summary><div class="score-in">'+
+    '<dl><dt>'+esc(t("scorePeak"))+': '+esc(top.title)+'</dt><dd>'+esc(Number(peak).toFixed(1))+'</dd>'+
+    '<dt>'+esc(t("scoreSpread"))+'</dt><dd>+'+esc(spread.toFixed(1))+'</dd>'+
+    '<dt>'+esc(t("dayImpact"))+'</dt><dd>'+esc(Number(ed.impact).toFixed(1))+'/10</dd></dl>'+
+    '<p>'+esc(t("scoreCounts")(cnt[0], cnt[1], cnt[2]))+'</p>'+
+    '<p>'+esc(t("scoreNote"))+' <button type="button" class="linkbtn" data-legal="score">'+esc(t("scoreMore"))+'</button></p></div></details>';
+}
 const dotHtml = v => '<span class="dot" style="background:'+impactColor(v)+';color:'+impactColor(v)+'" title="Impact '+esc(v)+'/10"></span>';
 function flagHtml(code){
   const c = String(code||"").toUpperCase();
@@ -991,7 +1053,7 @@ function normEdition(raw, date){
     title: s.title, category: s.cat || s.category || t("fAlt"), region: s.region, overnight: !!s.overnight,
     impact: num(s.impact) || 5, countries: arr(s.countries), essential: s.essential,
     happened: arr(s.what || s.happened), context: arr(s.context), why: arr(s.why),
-    unconfirmed: !!s.unconfirmed,
+    unconfirmed: !!s.unconfirmed, score: (s.score && typeof s.score === "object") ? s.score : null,
     update: String(s.update || "").trim().replace(/^(nou(\s+față de ieri)?|new(\s+since yesterday)?|față de ieri|since yesterday)\s*:\s*/i, "").replace(/^\p{Ll}/u, c => c.toUpperCase()), followup: !!(s.followup || String(s.update || "").trim()),
     sources: arr(s.sources).map(x => ({title: x.t || x.title, url: x.u || x.url, type: x.type || "principal", platform: x.platform, status: x.status}))
   }));
@@ -1001,6 +1063,7 @@ function normEdition(raw, date){
   return {
     date, updated: raw.updated,
     impact: num(raw.impact) || num(dayInfo.impact) || (stories.length ? Math.max(...stories.map(s => s.impact)) : 5),
+    impactCalc: (raw.impactCalc && typeof raw.impactCalc === "object") ? raw.impactCalc : null,
     summary: arr(raw.summary), stories,
     markets: rows.map(r => ({name: r[0], value: r[1], change: r[2], when: r[3]})),
     marketsNote: Array.isArray(m) ? raw.marketsNote : m.note,
@@ -1097,7 +1160,7 @@ function staleHtml(date){
 let lastDaysLoad = Date.now(), recheckBusy = false;
 let lastManualCheck = 0;
 /* versiunea aplicației: dacă pe server e o versiune nouă, pagina se reîncarcă singură */
-const BUILD = "30dbcf200e54";
+const BUILD = "5bcfb3280a7d";
 let buildChecked = 0;
 async function checkBuild(){
   if (BUILD.startsWith("__") || Date.now() - buildChecked < 60000) return;
@@ -1278,6 +1341,7 @@ function storyCard(s, date){
   if (arr(s.happened).length) det += '<h3'+cas()+'>'+esc(t("happened"))+'</h3><ul>'+li(s.happened)+'</ul>';
   if (arr(s.context).length) det += '<h3'+cas()+'>'+esc(t("context"))+'</h3><ul>'+li(s.context)+'</ul>';
   if (arr(s.why).length) det += '<h3'+cas()+'>'+esc(t("why"))+'</h3><ul>'+li(s.why)+'</ul>';
+  if (s.score) det += '<h3'+cas()+'>'+esc(t("whyScore"))+' · '+esc(Number(s.impact).toFixed(1))+'/10</h3>'+scoreFactors(s.score);
   if (prim.length) det += '<h3'+cas()+'>'+esc(t("sources"))+'</h3><ul class="src">'+prim.map(srcLi).join("")+'</ul>';
   if (sec.length) det += '<h3'+cas()+'>'+esc(t("secondary"))+'</h3><ul class="src">'+sec.map(srcLi).join("")+'</ul>';
   const fu = s.followup ? '<span class="tag fu">'+esc(t("followup"))+'</span>' : "";
@@ -1504,6 +1568,7 @@ function renderDay(){
     '<div class="rank-head"><span class="eyebrow">'+esc(t("top5"))+'</span><span class="strip-note">'+esc(t("outOf10"))+'</span></div>'+
     '<ul class="rank">'+rank+'</ul>'+
     '<div class="scale">'+esc(t("low"))+'<i style="background:'+$("#legendBar").style.background+'"></i>'+esc(t("high"))+'<span style="margin-left:auto">'+esc(t("tapDetails"))+'</span></div>'+
+    scoreBox(ed, stories)+
     (ed.fallback && t("fallback") ? '<p class="fallback">'+esc(t("fallback"))+'</p>' : '')+
     (arr(ed.summary).length ? '<ul class="brief">'+arr(ed.summary).map(t => '<li>'+esc(t)+'</li>').join("")+'</ul>' : "")+
     '<p class="ai-note"><span class="ai-badge">AI</span><span>'+esc(t("aiNote"))+' <button type="button" class="linkbtn" data-legal="ai">'+esc(t("aiMore"))+'</button></span></p></section>';
@@ -1664,7 +1729,8 @@ function buildMenu(){
       lg("terms", '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>')+
       lg("cookies", '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>')+
       lg("sources", '<path d="M4 5h11a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3z"/><path d="M8 9h6M8 13h6"/>')+
-      lg("ai", '<rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 15l1.6-6h2.8L15 15M9.8 12.6h4.4M12 2v3M12 19v3M2 12h3M19 12h3"/>'); }
+      lg("ai", '<rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 15l1.6-6h2.8L15 15M9.8 12.6h4.4M12 2v3M12 19v3M2 12h3M19 12h3"/>')+
+      lg("score", '<circle cx="12" cy="12" r="8"/><path d="M12 12l4-4"/><circle cx="12" cy="12" r="1.2"/>'); }
   h += '<footer class="m-credits">'+
     '<div class="cr-logo"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="azLgC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E2A4A"/><stop offset="1" stop-color="#0A0F1F"/></linearGradient></defs><rect width="100" height="100" rx="23" fill="url(#azLgC)"/><rect x=".5" y=".5" width="99" height="99" rx="22.5" fill="none" stroke="#fff" stroke-opacity=".14"/><circle cx="50" cy="50" r="30" fill="#4C9AFF" fill-opacity=".08" stroke="#fff" stroke-opacity=".55" stroke-width="2.4"/><ellipse cx="50" cy="50" rx="12.5" ry="30" fill="none" stroke="#6FB1FF" stroke-opacity=".5" stroke-width="2"/><path d="M20 50H80M24 36H76M24 64H76" stroke="#6FB1FF" stroke-opacity=".4" stroke-width="2"/><g class="needle"><polygon points="50,15 50,50 42.5,50" fill="#6FB1FF"/><polygon points="50,15 57.5,50 50,50" fill="#2F6FEB"/><polygon points="42.5,50 50,50 50,85" fill="#F4F5F8"/><polygon points="50,50 57.5,50 50,85" fill="#B9BCC7"/></g><circle cx="50" cy="50" r="4.2" fill="#0A0F1F" stroke="#fff" stroke-width="1.6"/></svg><b>Azimuth</b><span>'+esc(t("crVersion"))+'</span></div>'+
     '<div class="cr-by"><small>'+esc(t("crBy"))+'</small><b>Sergiu-Pompei Pavel</b><b>Dragoș Petrișor Verzia</b></div>'+
